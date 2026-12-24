@@ -2,56 +2,120 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 
+
 const consultantCategories = [
   {
     name: "Software Development",
     subcategories: [
-      "Web Development",
-      "App Development",
-      "Full Stack Development",
-      "Software Architecture",
+      {
+        name: "Web Development",
+        specialisations: ["WordPress Development", "React Development", "Node.js Development"],
+      },
+      {
+        name: "App Development",
+        specialisations: ["Android Development", "iOS Development", "Flutter Development"],
+      },
+      {
+        name: "Full Stack Development",
+        specialisations: ["MERN Stack Development", "MEAN Stack Development", "Python Full Stack Development"],
+      },
+      {
+        name: "Software Architecture",
+        specialisations: ["Microservices Architecture", "Enterprise Architecture", "API Architecture"],
+      },
     ],
   },
   {
     name: "Data & AI",
     subcategories: [
-      "Data Science",
-      "Machine Learning",
-      "Artificial Intelligence",
-      "Data Analytics",
+      {
+        name: "Data Science",
+        specialisations: ["Data Analysis", "Predictive Modelling", "Data Visualisation"],
+      },
+      {
+        name: "Machine Learning",
+        specialisations: ["Supervised Learning", "Deep Learning", "Natural Language Processing"],
+      },
+      {
+        name: "Artificial Intelligence",
+        specialisations: ["Generative AI", "AI Chatbots", "Computer Vision"],
+      },
+      {
+        name: "Data Analytics",
+        specialisations: ["Business Intelligence", "Power BI", "Tableau Analytics"],
+      },
     ],
   },
   {
     name: "Cloud & DevOps",
     subcategories: [
-      "AWS",
-      "Microsoft Azure",
-      "Google Cloud",
-      "DevOps Engineering",
+      {
+        name: "AWS",
+        specialisations: ["AWS Solutions Architecture", "AWS Cloud Migration", "AWS Security"],
+      },
+      {
+        name: "Microsoft Azure",
+        specialisations: ["Azure Administration", "Azure DevOps", "Azure Cloud Security"],
+      },
+      {
+        name: "Google Cloud",
+        specialisations: ["Google Cloud Architecture", "Google Kubernetes Engine", "Cloud Data Engineering"],
+      },
+      {
+        name: "DevOps Engineering",
+        specialisations: ["CI/CD Pipelines", "Docker & Kubernetes", "Infrastructure Automation"],
+      },
     ],
   },
   {
     name: "Cybersecurity",
     subcategories: [
-      "Network Security",
-      "Ethical Hacking",
-      "Security Auditing",
+      {
+        name: "Network Security",
+        specialisations: ["Firewall Management", "Network Monitoring", "VPN Security"],
+      },
+      {
+        name: "Ethical Hacking",
+        specialisations: ["Penetration Testing", "Web Application Testing", "Vulnerability Assessment"],
+      },
+      {
+        name: "Security Auditing",
+        specialisations: ["Security Compliance", "Risk Assessment", "Security Governance"],
+      },
     ],
   },
   {
     name: "Engineering",
     subcategories: [
-      "Mechanical Engineering",
-      "Electrical Engineering",
-      "Civil Engineering",
+      {
+        name: "Mechanical Engineering",
+        specialisations: ["CAD Design", "Product Design", "Thermal Engineering"],
+      },
+      {
+        name: "Electrical Engineering",
+        specialisations: ["Power Systems", "Control Systems", "Electrical Design"],
+      },
+      {
+        name: "Civil Engineering",
+        specialisations: ["Structural Engineering", "Construction Planning", "Transportation Engineering"],
+      },
     ],
   },
   {
     name: "IT Consulting",
     subcategories: [
-      "IT Strategy",
-      "Digital Transformation",
-      "Technology Consulting",
+      {
+        name: "IT Strategy",
+        specialisations: ["IT Roadmap Planning", "Technology Assessment", "IT Governance"],
+      },
+      {
+        name: "Digital Transformation",
+        specialisations: ["Business Process Automation", "Cloud Transformation", "Legacy Modernisation"],
+      },
+      {
+        name: "Technology Consulting",
+        specialisations: ["Technology Advisory", "System Integration", "Technical Project Management"],
+      },
     ],
   },
 ];
@@ -142,26 +206,82 @@ function Logo() {
   );
 }
 
+
+
 function ConsultantCard({ person }) {
+  const [showProfile, setShowProfile] = useState(false);
+
+  const profileSlug = person.name
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  const profileUrl = `${window.location.origin}/consultant/${profileSlug}`;
+
+  function copyProfileLink() {
+    navigator.clipboard.writeText(profileUrl);
+    alert("Consultant profile URL copied!");
+  }
+
   return (
     <article className="consultant-card">
       <span className={`member-tag ${person.tag === "NEW" ? "new-tag" : ""}`}>
         {person.tag}
       </span>
+
       <img
         className="consultant-avatar"
         src={`https://images.unsplash.com/${person.image}?auto=format&fit=crop&w=180&h=180&q=85`}
         alt={`Demo profile portrait of ${person.name}`}
       />
+
       <div className="consultant-details">
         <h3>{person.name}</h3>
         <p>{person.role}</p>
-        <div className="rating"><span>★</span> {person.rating} <small>({person.reviews} reviews)</small></div>
+        <div className="rating">
+          <span>★</span> {person.rating}
+          <small>({person.reviews} reviews)</small>
+        </div>
       </div>
-      <a className="profile-link" href="#find-consultants">View Profile <span>↗</span></a>
+
+      <button
+        className="profile-link"
+        type="button"
+        onClick={() => setShowProfile(!showProfile)}
+      >
+        {showProfile ? "Close Profile" : "View Profile"} ↗
+      </button>
+
+      {showProfile && (
+        <div className="consultant-expanded-profile">
+          <h4>Consultant Profile</h4>
+          <p><strong>Name:</strong> {person.name}</p>
+          <p><strong>Professional Title:</strong> {person.role}</p>
+          <p><strong>Skills:</strong> {person.skills || "Not provided in demo profile"}</p>
+          <p><strong>Location:</strong> {person.location || "Not provided in demo profile"}</p>
+          <p><strong>Experience:</strong> {person.experience || "Not provided in demo profile"}</p>
+          <p><strong>Rating:</strong> {person.rating} / 5</p>
+          <p><strong>Reviews:</strong> {person.reviews}</p>
+
+          <p><strong>Profile URL:</strong></p>
+          <a href={profileUrl} target="_blank" rel="noreferrer">
+            {profileUrl}
+          </a>
+
+          <button
+            type="button"
+            className="contact-submit"
+            onClick={copyProfileLink}
+          >
+            Copy Profile URL
+          </button>
+        </div>
+      )}
     </article>
   );
 }
+
 
 function ConsultantSection({ title, subtitle, people, featured = false }) {
   return (
@@ -185,10 +305,21 @@ function ConsultantSection({ title, subtitle, people, featured = false }) {
 function ConsultantRegistration() {
   const [message, setMessage] = useState("");
 
-  async function handleRegistration(event) {
-    event.preventDefault();
-    setMessage("Registration backend se connect karna abhi baaki hai.");
-  }
+  
+function handleRegistration(event) {
+  event.preventDefault();
+
+  const formData = new FormData(event.currentTarget);
+  const consultantData = Object.fromEntries(formData.entries());
+
+  localStorage.setItem(
+    "techbridgeConsultantProfile",
+    JSON.stringify(consultantData)
+  );
+  window.dispatchEvent(new Event("consultantProfileUpdated"));
+  setMessage("Consultant profile submitted successfully! (Frontend Demo)");
+}
+
 
   return (
     <section className="registration-section content-wrap" id="consultant-register">
@@ -200,8 +331,9 @@ function ConsultantRegistration() {
 
       <form className="registration-form" onSubmit={handleRegistration}>
         <div className="registration-fields">
+
           <label>Full Name *
-            <input name="name" required placeholder="Your full name" />
+            <input name="full_name" required placeholder="Your full name" />
           </label>
 
           <label>Email Address *
@@ -212,8 +344,24 @@ function ConsultantRegistration() {
             <input name="title" required placeholder="e.g. Full Stack Developer" />
           </label>
 
+          <label>Location *
+            <input name="location" required placeholder="City, Country" />
+          </label>
+
+          <label>Technical Skills *
+            <input name="skills" required placeholder="React, Python, AWS..." />
+          </label>
+
+          <label>Programming Languages *
+            <input name="programming_languages" required placeholder="JavaScript, Python, Java..." />
+          </label>
+
+          <label>Spoken Languages *
+            <input name="spoken_languages" required placeholder="English, Hindi..." />
+          </label>
+
           <label>Experience (Years) *
-            <input name="experience" type="number" min="0" required placeholder="e.g. 5" />
+            <input name="experience" type="number" min="0" required />
           </label>
 
           <label>Consultant Category *
@@ -225,39 +373,77 @@ function ConsultantRegistration() {
             </select>
           </label>
 
-          <label>Specialisation / Skills *
-            <input name="skills" required placeholder="React, Python, AWS..." />
+          <label>Hourly Rate (USD) *
+            <input name="hourly_rate" type="number" min="1" required placeholder="e.g. 50" />
           </label>
 
-          <label>Hourly Budget (INR) *
-            <input name="budget" type="number" min="0" required placeholder="e.g. 1500" />
+          <label>30-Minute Consultation Fee (USD) *
+            <input name="fee_30" type="number" min="0" required />
+          </label>
+
+          <label>60-Minute Consultation Fee (USD) *
+            <input name="fee_60" type="number" min="0" required />
+          </label>
+
+          <label>Working Days *
+            <input name="working_days" required placeholder="Monday to Friday" />
+          </label>
+
+          <label>Working Hours Start *
+            <input name="start_time" type="time" required />
+          </label>
+
+          <label>Working Hours End *
+            <input name="end_time" type="time" required />
+          </label>
+
+          <label>Timezone *
+            <input name="timezone" required placeholder="e.g. Asia/Kolkata" />
           </label>
 
           <label>Availability *
             <select name="availability" required defaultValue="">
               <option value="" disabled>Select availability</option>
-              <option>Full-time</option>
-              <option>Part-time</option>
-              <option>Weekends</option>
-              <option>Project-based</option>
+              <option>Available</option>
+              <option>Busy</option>
+              <option>Not Available</option>
             </select>
           </label>
 
           <label>GitHub Profile
-            <input name="github" type="url" placeholder="https://github.com/username" />
+            <input
+              name="github"
+              type="url"
+              pattern="https://github\.com/.+"
+              title="Enter a URL starting with https://github.com/"
+              placeholder="https://github.com/username"
+            />
           </label>
 
           <label>LinkedIn Profile
-            <input name="linkedin" type="url" placeholder="https://linkedin.com/in/username" />
+            <input
+              name="linkedin"
+              type="url"
+              pattern="https://(www\.)?linkedin\.com/in/.+"
+              title="Enter a LinkedIn URL starting with https://linkedin.com/in/"
+              placeholder="https://linkedin.com/in/username"
+            />
           </label>
 
-          <label className="registration-full">Portfolio URL
-            <input name="portfolio" type="url" placeholder="https://yourportfolio.com" />
+     <label className="registration-full">Portfolio URL
+   <input
+    name="portfolio"
+    type="url"
+    pattern="https://.+"
+    title="Enter a valid portfolio URL starting with https://"
+    placeholder="https://yourportfolio.com"
+  />
+</label>
+
+          <label className="registration-full">Professional Summary *
+            <textarea name="summary" rows="4" required placeholder="Describe your expertise and experience..." />
           </label>
 
-          <label className="registration-full">Professional Bio *
-            <textarea name="bio" rows="4" required placeholder="Tell clients about your expertise..." />
-          </label>
         </div>
 
         <button className="contact-submit" type="submit">
@@ -266,6 +452,882 @@ function ConsultantRegistration() {
 
         {message && <p className="contact-feedback">{message}</p>}
       </form>
+    </section>
+  );
+}
+  function ClientRegistration() {
+  const [form, setForm] = useState({
+    full_name: "",
+    email: "",
+    password: "",
+    company_name: "",
+    company_website: "",
+    phone: "",
+    country: "",
+    company_size: "",
+    help_required: ""
+  });
+
+  const [message, setMessage] = useState("");
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setMessage("Client registration submitted successfully! (Frontend Demo)");
+  };
+
+  return (
+    <section className="registration-section content-wrap portfolio-management-section">
+  
+      <div className="center-heading">
+        <span className="section-kicker">JOIN TECHBRIDGE</span>
+        <h2>Client <span>Registration</span></h2>
+        <p>Create your TechBridge client account.</p>
+      </div>
+
+      <form className="registration-form" onSubmit={handleSubmit}>
+        <div className="registration-fields">
+
+          <label>Full Name *
+            <input name="full_name" value={form.full_name} onChange={handleChange} required />
+          </label>
+
+          <label>Work Email *
+            <input name="email" type="email" value={form.email} onChange={handleChange} required />
+          </label>
+
+          <label>Password *
+            <input name="password" type="password" minLength="8" value={form.password} onChange={handleChange} required />
+          </label>
+
+          <label>Company Name *
+            <input name="company_name" value={form.company_name} onChange={handleChange} required />
+          </label>
+
+          <label>Company Website
+            <input name="company_website" type="url" value={form.company_website} onChange={handleChange} />
+          </label>
+
+          <label>Phone Number
+            <input name="phone" value={form.phone} onChange={handleChange} />
+          </label>
+
+          <label>Country
+            <input name="country" value={form.country} onChange={handleChange} />
+          </label>
+
+          <label>Company Size
+            <select name="company_size" value={form.company_size} onChange={handleChange}>
+              <option value="">Select company size</option>
+              <option value="1-10">1-10 employees</option>
+              <option value="11-50">11-50 employees</option>
+              <option value="51-200">51-200 employees</option>
+              <option value="201-500">201-500 employees</option>
+              <option value="500+">500+ employees</option>
+            </select>
+          </label>
+
+          <label className="registration-full">What Help Do You Need?
+            <textarea name="help_required" rows="4" value={form.help_required} onChange={handleChange} />
+          </label>
+
+        </div>
+
+        <button className="contact-submit" type="submit">
+          Create Client Account →
+        </button>
+
+        {message && <p className="contact-feedback">{message}</p>}
+      </form>
+    </section>
+  );
+}
+
+
+function LoginSection() {
+  const [role, setRole] = useState("consultant");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+
+  function handleLogin(event) {
+    event.preventDefault();
+
+    if (!email.trim() || !password.trim()) {
+      setMessage("Please enter email and password.");
+      return;
+    }
+
+    localStorage.setItem("techbridgeUserRole", role);
+window.location.reload();
+  }
+
+  return (
+    <section className="registration-section content-wrap" id="login">
+      <div className="center-heading">
+        <span className="section-kicker">WELCOME BACK</span>
+        <h2>User <span>Login</span></h2>
+        <p>Login to access your TechBridge dashboard.</p>
+      </div>
+
+      <form className="registration-form" onSubmit={handleLogin}>
+        <label>
+          Login As
+          <select value={role} onChange={(e) => setRole(e.target.value)}>
+            <option value="consultant">Consultant</option>
+            <option value="client">Client</option>
+          </select>
+        </label>
+
+        <label>
+          Email Address
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email"
+            required
+          />
+        </label>
+
+        <label>
+          Password
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Enter your password"
+            required
+          />
+        </label>
+
+        <button className="contact-submit" type="submit">
+          Login →
+        </button>
+
+        {message && <p className="contact-feedback">{message}</p>}
+      </form>
+    </section>
+  );
+}
+
+
+function ClientDashboard() {
+  const projects = [
+    {
+      name: "Website Development",
+      consultant: "Aarav Sharma",
+      status: "In Progress",
+    },
+    {
+      name: "Cloud Migration",
+      consultant: "Priya Mehta",
+      status: "Pending",
+    },
+  ];
+
+  return (
+    <section className="registration-section content-wrap" id="client-dashboard">
+      <div className="center-heading">
+        <span className="section-kicker">CLIENT AREA</span>
+        <h2>Client <span>Dashboard</span></h2>
+        <p>Manage your projects, consultations and membership.</p>
+      </div>
+
+      <div className="dashboard-grid">
+        <div className="dashboard-card">
+          <h3>My Projects</h3>
+          <h2>{projects.length}</h2>
+          <p>Projects created</p>
+        </div>
+
+        <div className="dashboard-card">
+          <h3>My Bookings</h3>
+          <h2>0</h2>
+          <p>Upcoming consultations</p>
+        </div>
+
+        <div className="dashboard-card">
+          <h3>Membership Plan</h3>
+          <h2>Free</h2>
+          <p>Current client plan</p>
+        </div>
+      </div>
+
+      <div className="dashboard-projects">
+        <h3>My Projects</h3>
+
+        {projects.map((project, index) => (
+          <div className="dashboard-project" key={index}>
+            <div>
+              <h4>{project.name}</h4>
+              <p>Consultant: {project.consultant}</p>
+            </div>
+            <span>{project.status}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ConsultantDashboard() {
+  const profileFields = [
+    { label: "Full name", key: "full_name" },
+    { label: "Professional title", key: "title" },
+    { label: "Technical skills", key: "skills" },
+    { label: "Programming languages", key: "programming_languages" },
+    { label: "Location", key: "location" },
+    { label: "Experience", key: "experience" },
+    { label: "Professional summary", key: "summary" },
+    { label: "GitHub or LinkedIn profile", key: "social" },
+  ];
+
+  const [profile, setProfile] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("techbridgeConsultantProfile")) || {};
+    } catch {
+      return {};
+    }
+  });
+
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(profile);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    function updateProfile() {
+      try {
+        const saved = JSON.parse(
+          localStorage.getItem("techbridgeConsultantProfile")
+        ) || {};
+        setProfile(saved);
+        setDraft(saved);
+      } catch {
+        setProfile({});
+        setDraft({});
+      }
+    }
+
+    window.addEventListener("consultantProfileUpdated", updateProfile);
+    return () => {
+      window.removeEventListener("consultantProfileUpdated", updateProfile);
+    };
+  }, []);
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+    setDraft((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+  }
+
+  function handleSave(event) {
+    event.preventDefault();
+
+    localStorage.setItem(
+      "techbridgeConsultantProfile",
+      JSON.stringify(draft)
+    );
+
+    setProfile(draft);
+    setEditing(false);
+    setMessage("Profile updated successfully!");
+
+    window.dispatchEvent(new Event("consultantProfileUpdated"));
+  }
+
+  const isCompleted = (key) => {
+    if (key === "social") {
+      return Boolean(profile.github?.trim() || profile.linkedin?.trim());
+    }
+    return Boolean(profile[key]?.trim());
+  };
+
+  const completedFields = profileFields.filter(
+    (field) => isCompleted(field.key)
+  ).length;
+
+  const completeness = Math.round(
+    (completedFields / profileFields.length) * 100
+  );
+
+  return (
+    <section className="registration-section content-wrap" id="consultant-dashboard">
+
+      <div className="center-heading">
+        <span className="section-kicker">CONSULTANT AREA</span>
+        <h2>Consultant <span>Dashboard</span></h2>
+        <p>Manage your professional profile and membership.</p>
+      </div>
+
+      <div className="dashboard-grid">
+        <div className="dashboard-card">
+          <h3>Profile Completion</h3>
+          <h2>{completeness}%</h2>
+          <div className="completion-track">
+            <div
+              className="completion-fill"
+              style={{ width: `${completeness}%` }}
+            />
+          </div>
+          <p>{completedFields} of {profileFields.length} fields completed</p>
+        </div>
+
+        <div className="dashboard-card">
+          <h3>Verification Status</h3>
+          <h2>Pending</h2>
+          <p>Your profile is awaiting admin verification.</p>
+        </div>
+
+        <div className="dashboard-card">
+          <h3>Membership Plan</h3>
+          <h2>Free</h2>
+          <p>Paid upgrades available after verification.</p>
+        </div>
+      </div>
+
+      <div className="dashboard-projects">
+        <h3>Complete Your Profile</h3>
+        <p>These details help clients discover your expertise.</p>
+
+        {profileFields.map((field) => (
+          <div className="dashboard-project" key={field.key}>
+            <span>{field.label}</span>
+            <span>
+              {isCompleted(field.key) ? "Completed" : "Missing"}
+            </span>
+          </div>
+        ))}
+
+        {!editing && (
+          <button
+            className="contact-submit"
+            type="button"
+            onClick={() => {
+              setDraft(profile);
+              setEditing(true);
+              setMessage("");
+            }}
+          >
+            Edit Profile →
+          </button>
+        )}
+
+        {editing && (
+          <form className="profile-edit-form" onSubmit={handleSave}>
+            <h3>Edit Registration Details</h3>
+
+            <label>Full Name
+              <input name="full_name" value={draft.full_name || ""} onChange={handleChange} />
+            </label>
+
+            <label>Email
+              <input type="email" name="email" value={draft.email || ""} onChange={handleChange} />
+            </label>
+
+            <label>Professional Title
+              <input name="title" value={draft.title || ""} onChange={handleChange} />
+            </label>
+
+            <label>Technical Skills
+              <input name="skills" value={draft.skills || ""} onChange={handleChange} />
+            </label>
+
+            <label>Programming Languages
+              <input name="programming_languages" value={draft.programming_languages || ""} onChange={handleChange} />
+            </label>
+
+            <label>Location
+              <input name="location" value={draft.location || ""} onChange={handleChange} />
+            </label>
+
+            <label>Experience
+              <input name="experience" value={draft.experience || ""} onChange={handleChange} />
+            </label>
+
+            <label>GitHub Profile
+              <input type="url" name="github" value={draft.github || ""} onChange={handleChange} />
+            </label>
+
+            <label>LinkedIn Profile
+              <input type="url" name="linkedin" value={draft.linkedin || ""} onChange={handleChange} />
+            </label>
+
+            <label>Portfolio URL
+              <input type="url" name="portfolio" value={draft.portfolio || ""} onChange={handleChange} />
+            </label>
+
+            <label className="profile-edit-full">Professional Summary
+              <textarea name="summary" rows="4" value={draft.summary || ""} onChange={handleChange} />
+            </label>
+
+            <div className="profile-edit-actions">
+              <button className="contact-submit" type="submit">
+                Save Changes
+              </button>
+
+              <button
+                className="profile-cancel-btn"
+                type="button"
+                onClick={() => {
+                  setEditing(false);
+                  setDraft(profile);
+                }}
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        )}
+
+        {message && <p className="contact-feedback">{message}</p>}
+      </div>
+    </section>
+  );
+}
+
+
+ 
+function AdminDashboard() {
+  const [consultants, setConsultants] = useState([
+    { id: 1, name: "Aarav Sharma", title: "Full Stack Developer", status: "Pending" },
+    { id: 2, name: "Priya Mehta", title: "Data Scientist", status: "Pending" },
+    { id: 3, name: "Rahul Verma", title: "Cloud Engineer", status: "Pending" },
+  ]);
+
+  const [message, setMessage] = useState("");
+
+  function updateStatus(id, status) {
+    setConsultants((previous) =>
+      previous.map((consultant) =>
+        consultant.id === id ? { ...consultant, status } : consultant
+      )
+    );
+  }
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let cell = "";
+    let quoted = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const char = text[i];
+
+      if (char === '"' && quoted && text[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else if (char === '"') {
+        quoted = !quoted;
+      } else if (char === "," && !quoted) {
+        row.push(cell.trim());
+        cell = "";
+      } else if ((char === "\n" || char === "\r") && !quoted) {
+        row.push(cell.trim());
+        if (row.some((value) => value !== "")) rows.push(row);
+        row = [];
+        cell = "";
+        if (char === "\r" && text[i + 1] === "\n") i++;
+      } else {
+        cell += char;
+      }
+    }
+
+    row.push(cell.trim());
+    if (row.some((value) => value !== "")) rows.push(row);
+
+    return rows;
+  }
+
+  async function handleCSVUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (!file.name.toLowerCase().endsWith(".csv")) {
+      setMessage("Please upload a CSV file.");
+      return;
+    }
+
+    try {
+      const text = await file.text();
+      const rows = parseCSV(text);
+
+      const headers = rows[0].map((h) => h.replace(/^\uFEFF/, "").toLowerCase());
+      const nameIndex = headers.indexOf("full_name");
+      const titleIndex = headers.indexOf("title");
+
+      if (nameIndex === -1 || titleIndex === -1) {
+        setMessage("CSV must contain full_name and title columns.");
+        return;
+      }
+
+      const imported = rows.slice(1)
+        .filter((row) => row[nameIndex] && row[titleIndex])
+        .map((row, index) => ({
+          id: Date.now() + index,
+          name: row[nameIndex],
+          title: row[titleIndex],
+          status: "Pending",
+        }));
+
+      if (imported.length === 0) {
+        setMessage("No valid consultant records found.");
+        return;
+      }
+
+      setConsultants((previous) => [...previous, ...imported]);
+      setMessage(`${imported.length} consultants imported successfully!`);
+    } catch {
+      setMessage("Unable to read this CSV file.");
+    }
+
+    event.target.value = "";
+  }
+
+  return (
+    <section className="registration-section content-wrap" id="admin-dashboard">
+      <div className="center-heading">
+        <span className="section-kicker">ADMIN AREA</span>
+        <h2>Admin <span>Verification</span></h2>
+        <p>Review consultant profiles and manage verification.</p>
+      </div>
+
+      <div className="csv-import-box">
+        <h3>Import Consultants from CSV</h3>
+        <p>Upload a CSV file to add multiple consultant profiles.</p>
+        <input
+          type="file"
+          accept=".csv,text/csv"
+          onChange={handleCSVUpload}
+        />
+        {message && <p className="contact-feedback">{message}</p>}
+      </div>
+
+      <div className="dashboard-projects">
+        <h3>Consultant Applications ({consultants.length})</h3>
+
+        {consultants.map((consultant) => (
+          <div className="dashboard-project" key={consultant.id}>
+            <div>
+              <h4>{consultant.name}</h4>
+              <p>{consultant.title}</p>
+              <strong>{consultant.status}</strong>
+            </div>
+
+            <div className="admin-actions">
+              <button type="button" onClick={() => updateStatus(consultant.id, "Verified")}>
+                Verify
+              </button>
+              <button type="button" onClick={() => updateStatus(consultant.id, "Rejected")}>
+                Reject
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+
+function CustomProfileFields() {
+  const [fields, setFields] = useState([
+    { id: 1, name: "Professional Title", required: true, enabled: true },
+    { id: 2, name: "Technical Skills", required: true, enabled: true },
+    { id: 3, name: "Programming Languages", required: true, enabled: true },
+    { id: 4, name: "Portfolio URL", required: false, enabled: true },
+    { id: 5, name: "Certifications", required: false, enabled: true },
+    { id: 6, name: "Years of Experience", required: true, enabled: true },
+  ]);
+
+  const [newField, setNewField] = useState("");
+
+  const toggleField = (id, property) => {
+    setFields((currentFields) =>
+      currentFields.map((field) =>
+        field.id === id
+          ? { ...field, [property]: !field[property] }
+          : field
+      )
+    );
+  };
+
+  const addField = () => {
+    if (!newField.trim()) return;
+
+    setFields((currentFields) => [
+      ...currentFields,
+      {
+        id: Date.now(),
+        name: newField.trim(),
+        required: false,
+        enabled: true,
+      },
+    ]);
+
+    setNewField("");
+  };
+
+  return (
+   <section className="registration-section content-wrap client-registration-section">
+      <h2>Custom Profile Field Configuration</h2>
+      <p>Manage the fields consultants need to complete in their profiles.</p>
+
+      <div className="custom-fields-list">
+        {fields.map((field) => (
+          <div className="custom-field-row" key={field.id}>
+            <strong>{field.name}</strong>
+
+            <label>
+              <input
+                type="checkbox"
+                checked={field.enabled}
+                onChange={() => toggleField(field.id, "enabled")}
+              />
+              Enabled
+            </label>
+
+            <label>
+              <input
+                type="checkbox"
+                checked={field.required}
+                disabled={!field.enabled}
+                onChange={() => toggleField(field.id, "required")}
+              />
+              Required
+            </label>
+          </div>
+        ))}
+      </div>
+
+      <div className="add-custom-field">
+        <input
+          type="text"
+          placeholder="Enter new profile field"
+          value={newField}
+          onChange={(e) => setNewField(e.target.value)}
+        />
+        <button type="button" onClick={addField}>
+          Add Field
+        </button>
+      </div>
+    </section>
+  );
+}
+function SocialLinksIntegration() {
+  const [github, setGithub] = useState("");
+  const [linkedin, setLinkedin] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSave = () => {
+    if (
+      github && !github.startsWith("https://github.com/")
+    ) {
+      setMessage("Please enter a valid GitHub URL.");
+      return;
+    }
+
+    if (
+      linkedin && !linkedin.startsWith("https://www.linkedin.com/")
+    ) {
+      setMessage("Please enter a valid LinkedIn URL.");
+      return;
+    }
+
+    localStorage.setItem("consultantGithub", github);
+    localStorage.setItem("consultantLinkedin", linkedin);
+    setMessage("Social profile links saved successfully!");
+  };
+
+  return (
+    <section className="registration-section content-wrap">
+      <h2>GitHub & LinkedIn Integration</h2>
+      <p>Connect your professional profiles to your consultant account.</p>
+
+      <label>GitHub Profile URL</label>
+      <input
+        type="url"
+        placeholder="https://github.com/username"
+        value={github}
+        onChange={(e) => setGithub(e.target.value)}
+      />
+
+      <label>LinkedIn Profile URL</label>
+      <input
+        type="url"
+        placeholder="https://www.linkedin.com/in/username"
+        value={linkedin}
+        onChange={(e) => setLinkedin(e.target.value)}
+      />
+
+      <button type="button" onClick={handleSave}>
+        Save Social Links
+      </button>
+
+      {message && <p>{message}</p>}
+    </section>
+  );
+}
+function ConsultantAvailability() {
+  const [budget, setBudget] = useState("25–50");
+  const [days, setDays] = useState(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]);
+  const [startTime, setStartTime] = useState("09:00");
+  const [endTime, setEndTime] = useState("17:00");
+  const [timezone, setTimezone] = useState("Asia/Kolkata");
+  const [saved, setSaved] = useState(false);
+
+  const toggleDay = (day) => {
+    setDays((current) =>
+      current.includes(day)
+        ? current.filter((item) => item !== day)
+        : [...current, day]
+    );
+    setSaved(false);
+  };
+
+  const saveAvailability = () => {
+    localStorage.setItem(
+      "consultantAvailability",
+      JSON.stringify({ budget, days, startTime, endTime, timezone })
+    );
+    setSaved(true);
+  };
+
+  return (
+    <section className="registration-section content-wrap">
+      <h2>Consultant Budget & Availability</h2>
+
+      <label>Hourly Budget (USD)</label>
+      <select value={budget} onChange={(e) => { setBudget(e.target.value); setSaved(false); }}>
+        <option value="Under 25">Under $25</option>
+        <option value="25–50">$25–$50</option>
+        <option value="50–100">$50–$100</option>
+        <option value="100–200">$100–$200</option>
+        <option value="200+">$200+</option>
+      </select>
+
+      <h3>Available Working Days</h3>
+      <div className="availability-days">
+        {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map((day) => (
+          <label key={day}>
+            <input
+              type="checkbox"
+              checked={days.includes(day)}
+              onChange={() => toggleDay(day)}
+            />
+            {day}
+          </label>
+        ))}
+      </div>
+
+      <div className="availability-time">
+        <div>
+          <label>Start Time</label>
+          <input type="time" value={startTime} onChange={(e) => { setStartTime(e.target.value); setSaved(false); }} />
+        </div>
+        <div>
+          <label>End Time</label>
+          <input type="time" value={endTime} onChange={(e) => { setEndTime(e.target.value); setSaved(false); }} />
+        </div>
+      </div>
+
+      <label>Timezone</label>
+      <select value={timezone} onChange={(e) => { setTimezone(e.target.value); setSaved(false); }}>
+        <option value="Asia/Kolkata">India (IST)</option>
+        <option value="America/New_York">New York (EST/EDT)</option>
+        <option value="Europe/London">London (GMT/BST)</option>
+        <option value="America/Los_Angeles">Los Angeles (PST/PDT)</option>
+      </select>
+
+      <button type="button" onClick={saveAvailability}>Save Availability</button>
+      {saved && <p>Availability saved successfully!</p>}
+    </section>
+  );
+}
+
+
+function PortfolioManagement() {
+  const [projects, setProjects] = useState([]);
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [technologies, setTechnologies] = useState("");
+  const [projectLink, setProjectLink] = useState("");
+  const [message, setMessage] = useState("");
+
+  const addProject = () => {
+    if (!title.trim() || !description.trim()) {
+      setMessage("Please enter project title and description.");
+      return;
+    }
+
+    const newProject = {
+      id: Date.now(),
+      title,
+      description,
+      technologies,
+      projectLink,
+    };
+
+    const updatedProjects = [...projects, newProject];
+    setProjects(updatedProjects);
+    localStorage.setItem("consultantPortfolio", JSON.stringify(updatedProjects));
+
+    setTitle("");
+    setDescription("");
+    setTechnologies("");
+    setProjectLink("");
+    setMessage("Project added successfully!");
+  };
+
+  const removeProject = (id) => {
+    const updatedProjects = projects.filter((project) => project.id !== id);
+    setProjects(updatedProjects);
+    localStorage.setItem("consultantPortfolio", JSON.stringify(updatedProjects));
+  };
+
+  return (
+    <section className="registration-section content-wrap portfolio-management-section">
+      <h2>Portfolio Management</h2>
+      <p>Add your completed projects to showcase your experience.</p>
+
+      <label>Project Title</label>
+      <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Enter project title" />
+
+      <label>Project Description</label>
+      <textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Describe your project" />
+
+      <label>Technologies Used</label>
+      <input value={technologies} onChange={(e) => setTechnologies(e.target.value)} placeholder="React, Node.js, MySQL" />
+
+      <label>Project Link</label>
+      <input type="url" value={projectLink} onChange={(e) => setProjectLink(e.target.value)} placeholder="https://example.com" />
+
+      <button type="button" onClick={addProject}>Add Project</button>
+
+      {message && <p>{message}</p>}
+
+      <div className="portfolio-list">
+        {projects.map((project) => (
+          <div className="portfolio-card" key={project.id}>
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
+            <p><strong>Technologies:</strong> {project.technologies}</p>
+            {project.projectLink && (
+              <a href={project.projectLink} target="_blank" rel="noreferrer">
+                View Project
+              </a>
+            )}
+            <button type="button" onClick={() => removeProject(project.id)}>
+              Remove Project
+            </button>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
@@ -328,7 +1390,9 @@ export default function App() {
     event.preventDefault();
     document.getElementById("find-consultants")?.scrollIntoView({ behavior: "smooth" });
   }
-
+  const [loggedInRole, setLoggedInRole] = useState(
+  localStorage.getItem("techbridgeUserRole") || ""
+);
   return (
     <div className="website" id="home">
      <header className="site-header">
@@ -362,7 +1426,19 @@ export default function App() {
     </nav>
 
     <div className="nav-actions">
-      <a className="login-link" href="#login">Login</a>
+      <a
+  className="login-link"
+  href="#login"
+  onClick={(e) => {
+    e.preventDefault();
+    document.getElementById("login")?.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }}
+>
+  Login
+</a>
       <a className="register-btn" href="#join">Register <span>↗</span></a>
     </div>
   </div>
@@ -434,19 +1510,25 @@ export default function App() {
             <h2>Consultant <span>Categories</span></h2>
             <p>Browse through specialised technical expertise</p>
           </div>
-          <div className="category-hierarchy">
-     {consultantCategories.map((category) => (
+         
+<div className="category-hierarchy">
+  {consultantCategories.map((category) => (
     <div className="hierarchy-card" key={category.name}>
       <h3>{category.name}</h3>
 
-      <ul>
-        {category.subcategories.map((sub) => (
-          <li key={sub}>{sub}</li>
-        ))}
-      </ul>
+      {category.subcategories.map((sub) => (
+        <div key={sub.name}>
+          <h4>{sub.name}</h4>
+          <ul>
+            {sub.specialisations.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   ))}
-   </div>
+</div>
           <div className="category-grid">
             {categories.map((category) => (
               <a href="#find-consultants" className={`category-card ${category.color}`} key={category.name}>
@@ -612,9 +1694,21 @@ export default function App() {
     {contactMessage && <p className="contact-feedback" role="status">{contactMessage}</p>}
   </form>
 </section>
- <ConsultantRegistration />
-      </main>
 
+<LoginSection />
+<ConsultantRegistration />
+<ClientRegistration />
+
+{loggedInRole === "client" && <ClientDashboard />}
+{loggedInRole === "consultant" && <ConsultantDashboard />}
+
+<AdminDashboard />
+<CustomProfileFields />
+<SocialLinksIntegration />
+<ConsultantAvailability />
+<PortfolioManagement />
+
+</main>
     <footer className="site-footer">
         <div className="footer-main content-wrap">
           <div className="footer-brand">

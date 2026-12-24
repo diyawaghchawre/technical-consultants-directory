@@ -788,3 +788,695 @@ button { cursor: pointer; }
     grid-template-columns: 1fr;
   }
 }
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.dashboard-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.dashboard-card h2 {
+  margin: 12px 0;
+  color: #2563eb;
+}
+
+.completion-track {
+  height: 9px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.completion-fill {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 20px;
+}
+
+.dashboard-projects {
+  margin-top: 35px;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+}
+
+.dashboard-project {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.dashboard-project h4,
+.dashboard-project p {
+  margin: 5px 0;
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-project {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* Custom Profile Field Configuration */
+
+.custom-fields-list {
+  display: grid;
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.custom-field-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.custom-field-row strong {
+  flex: 1;
+  color: #1f2937;
+}
+
+.custom-field-row label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #4b5563;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.custom-field-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #2563eb;
+}
+
+.add-custom-field {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.add-custom-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+.add-custom-field button {
+  padding: 12px 22px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.add-custom-field button:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+  .custom-field-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .add-custom-field {
+    flex-direction: column;
+  }
+
+  .add-custom-field button {
+    width: 100%;
+  }
+}
+/* GitHub & LinkedIn Integration */
+
+.registration-section input[type="url"] {
+  width: 100%;
+  padding: 13px 15px;
+  margin: 8px 0 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.registration-section input[type="url"]:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+
+/* Only GitHub and LinkedIn section */
+.social-links-section button {
+  padding: 12px 22px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.social-links-section button:hover {
+  background: #1d4ed8;
+}
+
+.social-links-section p {
+  color: #4b5563;
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .registration-section input[type="url"] {
+    font-size: 14px;
+  }
+
+  .registration-section button {
+    width: 100%;
+  }
+}
+/* Consultant Budget & Availability */
+
+.availability-days {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 18px 0 25px;
+}
+
+.availability-days label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #374151;
+}
+
+.availability-days input {
+  accent-color: #2563eb;
+}
+
+.availability-time {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.availability-time input,
+.registration-section select {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 8px 0 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.availability-time input:focus,
+.registration-section select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+@media (max-width: 600px) {
+  .availability-days {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .availability-time {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* ===== PORTFOLIO MANAGEMENT ===== */
+
+.portfolio-management-section {
+  display: block !important;
+  width: calc(100% - 40px);
+  max-width: 1050px;
+  margin: 55px auto !important;
+  padding: 35px !important;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+}
+
+.portfolio-management-section h2 {
+  font-size: 28px;
+  color: #1e293b;
+  margin: 0 0 10px;
+}
+
+.portfolio-management-section > p {
+  color: #64748b;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+/* Labels */
+
+.portfolio-management-section > label {
+  display: block !important;
+  width: 100%;
+  margin: 20px 0 9px !important;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Input fields */
+
+.portfolio-management-section > input,
+.portfolio-management-section > textarea {
+  display: block !important;
+  width: 100% !important;
+  padding: 14px 16px !important;
+  margin: 0 0 16px !important;
+  box-sizing: border-box !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 9px !important;
+  background: #f8fafc !important;
+  color: #1e293b;
+  font-size: 15px !important;
+  font-family: inherit;
+}
+
+.portfolio-management-section > input {
+  height: 48px;
+}
+
+.portfolio-management-section > textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.portfolio-management-section > input:focus,
+.portfolio-management-section > textarea:focus {
+  outline: none;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  background: #fff !important;
+}
+
+/* Add Project Button */
+
+.portfolio-management-section > button {
+  display: inline-block;
+  padding: 14px 28px !important;
+  margin-top: 10px;
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 9px !important;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.portfolio-management-section > button:hover {
+  background: #1d4ed8 !important;
+  transform: translateY(-2px);
+}
+
+/* Portfolio Cards */
+
+.portfolio-management-section .portfolio-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.portfolio-management-section .portfolio-card {
+  padding: 24px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  box-sizing: border-box;
+}
+
+.portfolio-management-section .portfolio-card h3 {
+  margin: 0 0 12px;
+  color: #1e293b;
+  font-size: 20px;
+}
+
+.portfolio-management-section .portfolio-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.portfolio-management-section .portfolio-card a {
+  display: inline-block;
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+  margin: 8px 0;
+}
+
+.portfolio-management-section .portfolio-card a:hover {
+  text-decoration: underline;
+}
+
+.portfolio-management-section .portfolio-card button {
+  display: block;
+  margin-top: 15px;
+  padding: 11px 18px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 650px) {
+  .portfolio-management-section {
+    width: calc(100% - 24px);
+    margin: 25px auto !important;
+    padding: 20px !important;
+  }
+
+  .portfolio-management-section h2 {
+    font-size: 23px;
+  }
+
+  .portfolio-management-section .portfolio-list {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-management-section > button {
+    width: 100%;
+  }
+}
+
+.csv-import-box {
+  background: #ffffff;
+  padding: 25px;
+  margin: 25px 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.csv-import-box h3 {
+  margin-bottom: 10px;
+  color: #172554;
+}
+
+.csv-import-box p {
+  margin-bottom: 15px;
+  color: #64748b;
+}
+
+.csv-import-box input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: 1px dashed #94a3b8;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.csv-import-box .contact-feedback {
+  margin-top: 15px;
+}
+
+.consultant-card {
+  height: auto;
+  align-self: start;
+}
+
+.profile-link {
+  display: inline-block;
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #172554;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-link:hover {
+  background: #2563eb;
+}
+
+
+.consultant-expanded-profile {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.consultant-expanded-profile h4 {
+  margin-bottom: 15px;
+  color: #172554;
+  font-size: 18px;
+}
+
+.consultant-expanded-profile p {
+  margin: 10px 0;
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+
+.consultant-expanded-profile h4 {
+  margin-bottom: 12px;
+  color: #172554;
+}
+
+.consultant-expanded-profile p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #475569;
+}
+
+.profile-edit-form {
+  margin-top: 25px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.profile-edit-form h3 {
+  grid-column: 1 / -1;
+  color: #172554;
+}
+
+.profile-edit-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.profile-edit-form input,
+.profile-edit-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.profile-edit-full {
+  grid-column: 1 / -1;
+}
+
+.profile-edit-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.profile-cancel-btn {
+  padding: 12px 22px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .profile-edit-form {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-edit-form h3,
+  .profile-edit-full,
+  .profile-edit-actions {
+    grid-column: 1;
+  }
+}
+
+/* LOGIN SECTION */
+#login {
+  padding: 70px 20px;
+  background: #f5f8fc;
+  border-radius: 16px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+#login .center-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+#login .section-kicker {
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+#login .center-heading h2 {
+  font-size: 34px;
+  color: #172554;
+  margin: 12px 0;
+}
+
+#login .center-heading h2 span {
+  color: #2563eb;
+}
+
+#login .center-heading p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+#login .registration-form {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#login .registration-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#login .registration-form input,
+#login .registration-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+}
+
+#login .registration-form input:focus,
+#login .registration-form select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+#login .contact-submit {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#login .contact-submit:hover {
+  background: #1d4ed8;
+}
+
+#login .contact-feedback {
+  text-align: center;
+  color: #15803d;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  #login {
+    padding: 45px 15px;
+  }
+
+  #login .registration-form {
+    padding: 22px 18px;
+  }
+
+  #login .center-heading h2 {
+    font-size: 27px;
+  }
+}
+

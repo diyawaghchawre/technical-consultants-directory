@@ -591,11 +591,8 @@ button { cursor: pointer; }
   .contact-form {
     padding: 20px;
   }
-
-  .main-nav a.active {
-  border-bottom: 2px solid #a78bfa;
-  padding: 29px 0 25px;
 }
+
 /* Header and navigation */
 .site-header {
   position: sticky;
@@ -682,4 +679,112 @@ button { cursor: pointer; }
     display: none;
   }
 }
+.category-hierarchy {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.hierarchy-card {
+  background: #ffffff;
+  border: 1px solid #e3e8f0;
+  border-radius: 16px;
+  padding: 25px;
+  transition: 0.3s ease;
+}
+
+.hierarchy-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(7, 18, 41, 0.10);
+}
+
+.hierarchy-card h3 {
+  color: #071229;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.hierarchy-card ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.hierarchy-card li {
+  color: #667085;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .category-hierarchy {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .category-hierarchy {
+    grid-template-columns: 1fr;
+  }
+}
+/* Consultant Registration Form */
+.registration-section {
+  padding: 80px 20px;
+  background: #f8fafc;
+}
+
+.registration-form {
+  max-width: 850px;
+  margin: 35px auto 0;
+  padding: 35px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.registration-fields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.registration-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-weight: 600;
+  color: #263247;
+}
+
+.registration-fields input,
+.registration-fields select,
+.registration-fields textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d8dee8;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+
+.registration-fields input:focus,
+.registration-fields select:focus,
+.registration-fields textarea:focus {
+  outline: 2px solid #a5b4fc;
+  border-color: #6366f1;
+}
+
+.registration-full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+  .registration-form {
+    padding: 20px;
+  }
+
+  .registration-fields {
+    grid-template-columns: 1fr;
+  }
 }

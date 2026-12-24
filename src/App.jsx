@@ -2,6 +2,60 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 
+const consultantCategories = [
+  {
+    name: "Software Development",
+    subcategories: [
+      "Web Development",
+      "App Development",
+      "Full Stack Development",
+      "Software Architecture",
+    ],
+  },
+  {
+    name: "Data & AI",
+    subcategories: [
+      "Data Science",
+      "Machine Learning",
+      "Artificial Intelligence",
+      "Data Analytics",
+    ],
+  },
+  {
+    name: "Cloud & DevOps",
+    subcategories: [
+      "AWS",
+      "Microsoft Azure",
+      "Google Cloud",
+      "DevOps Engineering",
+    ],
+  },
+  {
+    name: "Cybersecurity",
+    subcategories: [
+      "Network Security",
+      "Ethical Hacking",
+      "Security Auditing",
+    ],
+  },
+  {
+    name: "Engineering",
+    subcategories: [
+      "Mechanical Engineering",
+      "Electrical Engineering",
+      "Civil Engineering",
+    ],
+  },
+  {
+    name: "IT Consulting",
+    subcategories: [
+      "IT Strategy",
+      "Digital Transformation",
+      "Technology Consulting",
+    ],
+  },
+];
+
 const categories = [
   { icon: "⌘", name: "Web Development", color: "lavender", count: "120+ experts" },
   { icon: "▣", name: "Mobile App Development", color: "blue", count: "85+ experts" },
@@ -123,6 +177,95 @@ function ConsultantSection({ title, subtitle, people, featured = false }) {
       <div className="consultant-grid">
         {people.map((person) => <ConsultantCard key={person.name} person={person} />)}
       </div>
+    </section>
+  );
+}
+
+
+function ConsultantRegistration() {
+  const [message, setMessage] = useState("");
+
+  async function handleRegistration(event) {
+    event.preventDefault();
+    setMessage("Registration backend se connect karna abhi baaki hai.");
+  }
+
+  return (
+    <section className="registration-section content-wrap" id="consultant-register">
+      <div className="center-heading">
+        <span className="section-kicker">JOIN TECHBRIDGE</span>
+        <h2>Consultant <span>Registration</span></h2>
+        <p>Create your professional consultant profile.</p>
+      </div>
+
+      <form className="registration-form" onSubmit={handleRegistration}>
+        <div className="registration-fields">
+          <label>Full Name *
+            <input name="name" required placeholder="Your full name" />
+          </label>
+
+          <label>Email Address *
+            <input name="email" type="email" required placeholder="you@example.com" />
+          </label>
+
+          <label>Professional Title *
+            <input name="title" required placeholder="e.g. Full Stack Developer" />
+          </label>
+
+          <label>Experience (Years) *
+            <input name="experience" type="number" min="0" required placeholder="e.g. 5" />
+          </label>
+
+          <label>Consultant Category *
+            <select name="category" required defaultValue="">
+              <option value="" disabled>Select category</option>
+              {consultantCategories.map((category) => (
+                <option key={category.name}>{category.name}</option>
+              ))}
+            </select>
+          </label>
+
+          <label>Specialisation / Skills *
+            <input name="skills" required placeholder="React, Python, AWS..." />
+          </label>
+
+          <label>Hourly Budget (INR) *
+            <input name="budget" type="number" min="0" required placeholder="e.g. 1500" />
+          </label>
+
+          <label>Availability *
+            <select name="availability" required defaultValue="">
+              <option value="" disabled>Select availability</option>
+              <option>Full-time</option>
+              <option>Part-time</option>
+              <option>Weekends</option>
+              <option>Project-based</option>
+            </select>
+          </label>
+
+          <label>GitHub Profile
+            <input name="github" type="url" placeholder="https://github.com/username" />
+          </label>
+
+          <label>LinkedIn Profile
+            <input name="linkedin" type="url" placeholder="https://linkedin.com/in/username" />
+          </label>
+
+          <label className="registration-full">Portfolio URL
+            <input name="portfolio" type="url" placeholder="https://yourportfolio.com" />
+          </label>
+
+          <label className="registration-full">Professional Bio *
+            <textarea name="bio" rows="4" required placeholder="Tell clients about your expertise..." />
+          </label>
+        </div>
+
+        <button className="contact-submit" type="submit">
+          Register as Consultant →
+        </button>
+
+        {message && <p className="contact-feedback">{message}</p>}
+      </form>
     </section>
   );
 }
@@ -291,6 +434,19 @@ export default function App() {
             <h2>Consultant <span>Categories</span></h2>
             <p>Browse through specialised technical expertise</p>
           </div>
+          <div className="category-hierarchy">
+     {consultantCategories.map((category) => (
+    <div className="hierarchy-card" key={category.name}>
+      <h3>{category.name}</h3>
+
+      <ul>
+        {category.subcategories.map((sub) => (
+          <li key={sub}>{sub}</li>
+        ))}
+      </ul>
+    </div>
+  ))}
+   </div>
           <div className="category-grid">
             {categories.map((category) => (
               <a href="#find-consultants" className={`category-card ${category.color}`} key={category.name}>
@@ -456,7 +612,7 @@ export default function App() {
     {contactMessage && <p className="contact-feedback" role="status">{contactMessage}</p>}
   </form>
 </section>
-
+ <ConsultantRegistration />
       </main>
 
     <footer className="site-footer">

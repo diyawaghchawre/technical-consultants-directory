@@ -1479,4 +1479,47 @@ button { cursor: pointer; }
     font-size: 27px;
   }
 }
+.consultant-profile-page {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 35px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+  text-align: center;
+}
+
+.consultant-profile-page img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.consultant-profile-page h1 {
+  color: #172554;
+  margin: 18px 0 8px;
+}
+
+.consultant-profile-page h3 {
+  color: #2563eb;
+}
+
+.consultant-profile-page p {
+  color: #475569;
+  margin: 12px 0;
+}
+
+.consultant-profile-page a {
+  display: inline-block;
+  margin-top: 18px;
+  color: #2563eb;
+}
+
+@media (max-width: 600px) {
+  .consultant-profile-page {
+    margin: 25px 15px;
+    padding: 25px 15px;
+  }
+}
 

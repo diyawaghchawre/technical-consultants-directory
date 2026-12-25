@@ -1,5 +1,6 @@
 
-import { useEffect, useMemo, useState } from "react";
+import { useState, useEffect, useMemo } from "react";
+import { useParams } from "react-router-dom";
 import "./App.css";
 
 
@@ -205,8 +206,51 @@ function Logo() {
 </a>
   );
 }
+function ConsultantProfileRoute() {
+ const slug = window.location.pathname.split("/").filter(Boolean).pop() || "";
 
+  const allConsultants = [
+    ...newConsultants,
+    ...featuredConsultants
+  ];
 
+  const person = allConsultants.find((consultant) =>
+    consultant.name
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") === slug
+  );
+
+  return <ConsultantProfilePage person={person} />;
+}
+
+function ConsultantProfilePage({ person }) {
+  if (!person) {
+    return (
+      <section className="content-wrap">
+        <h2>Consultant not found</h2>
+        <a href="/">Back to Home</a>
+      </section>
+    );
+  }
+
+  return (
+    <section className="consultant-profile-page content-wrap">
+      <img
+        src={`https://images.unsplash.com/${person.image}?auto=format&fit=crop&w=300&h=300&q=85`}
+        alt={person.name}
+      />
+
+      <h1>{person.name}</h1>
+      <h3>{person.role}</h3>
+      <p>Rating: ★ {person.rating} ({person.reviews} reviews)</p>
+      <p>Consultant Category: {person.tag}</p>
+
+      <a href="/">Back to Consultants</a>
+    </section>
+  );
+}
 
 function ConsultantCard({ person }) {
   const [showProfile, setShowProfile] = useState(false);
@@ -553,17 +597,20 @@ function LoginSection() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
 
-  function handleLogin(event) {
-    event.preventDefault();
+ 
+function handleLogin(event) {
+  event.preventDefault();
 
-    if (!email.trim() || !password.trim()) {
-      setMessage("Please enter email and password.");
-      return;
-    }
-
-    localStorage.setItem("techbridgeUserRole", role);
-window.location.reload();
+  if (!email.trim() || !password.trim()) {
+    setMessage("Please enter email and password.");
+    return;
   }
+
+  localStorage.setItem("techbridgeUserRole", role);
+  window.dispatchEvent(new Event("techbridgeLogin"));
+  setMessage("Login successful!");
+}
+
 
   return (
     <section className="registration-section content-wrap" id="login">
@@ -1393,6 +1440,25 @@ export default function App() {
   const [loggedInRole, setLoggedInRole] = useState(
   localStorage.getItem("techbridgeUserRole") || ""
 );
+<p>Current Role: {loggedInRole}</p>
+
+useEffect(() => {
+  const updateRole = () => {
+    setLoggedInRole(
+      localStorage.getItem("techbridgeUserRole") || ""
+    );
+  };
+
+  window.addEventListener("techbridgeLogin", updateRole);
+
+  return () => {
+    window.removeEventListener("techbridgeLogin", updateRole);
+  };
+}, []);
+
+if (window.location.pathname.startsWith("/consultant/")) {
+  return <ConsultantProfileRoute />;
+}
   return (
     <div className="website" id="home">
      <header className="site-header">
